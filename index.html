@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Selected work and notes by Your Name." />
-    <title>Your Name — Independent Creative Developer</title>
+    <title>Satyam Chaturvedi — Software Engineer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet" />
@@ -27,15 +27,29 @@
     </header>
 
     <main id="top">
-      <section class="hero section-wrap">
-        <p class="eyebrow reveal">Independent creative developer · 2026</p>
-        <h1 class="hero-title" aria-label="I make digital things with a pulse.">
-          <span class="line"><span class="reveal-text">I make digital things</span></span>
-          <span class="line indent"><span class="reveal-text italic">with a pulse.</span></span>
-        </h1>
-        <div class="hero-foot reveal">
-          <p>Design, direction, and code for brands that want to feel unmistakably themselves.</p>
-          <a class="circle-link magnetic" href="#work"><span>Scroll<br />to explore</span><b>↓</b></a>
+      <section class="hero">
+        <div class="hero-media">
+          <img
+            src="assets/photos/satyam-hero.jpg"
+            alt="Satyam Chaturvedi standing at the India AI Impact Summit surrounded by international flags"
+            width="2400"
+            height="1350"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <div class="hero-inner section-wrap">
+          <p class="eyebrow hero-eyebrow reveal">AI-Native Software Engineer · 2026</p>
+          <div class="hero-bottom">
+            <h1 class="hero-title" aria-label="I make digital things with a pulse.">
+              <span class="line"><span class="reveal-text">I make digital things</span></span>
+              <span class="line indent"><span class="reveal-text italic">with a pulse.</span></span>
+            </h1>
+            <div class="hero-foot reveal">
+              <p>Design, direction, and code for brands that want to feel unmistakably themselves.</p>
+              <a class="circle-link magnetic" href="#work"><span>Scroll<br />to explore</span><b>↓</b></a>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -81,7 +95,7 @@
             <p class="muted">I partner with good people to turn sharp ideas into distinctive, useful digital experiences—then I obsess over the tiny moments that make them feel alive.</p>
           </div>
           <figure class="portrait-panel reveal">
-            <img src="assets/photos/portrait-international-summit-original.jpg" alt="Satyam Chaturvedi at an international summit, surrounded by national flags" />
+            <img src="assets/photos/satyam.jpg" alt="Satyam Chaturvedi at an international summit, surrounded by national flags" />
             <figcaption>Personal / International Summit</figcaption>
           </figure>
         </div>
@@ -112,7 +126,7 @@
             <p class="achievement-playground__count">04 / 04</p>
           </div>
           <div class="achievement-playground__foot">
-            <p id="achievement-instructions">Drag a card to reshuffle the archive. Use arrow keys when a card is focused.</p>
+            <p id="achievement-instructions" data-reduced-text="Motion is reduced; the four milestones are set in place.">Drag a card to reshuffle the archive. Use arrow keys when a card is focused.</p>
             <p>677 submissions / 354 active days</p>
           </div>
           <button class="achievement-reset" type="button" aria-controls="achievement-stage">Reset layout <span aria-hidden="true">↺</span></button>
@@ -139,17 +153,47 @@
               <span class="achievement-tile__footer"><strong>300+ days</strong><span>Annual badge</span></span>
             </button>
           </div>
+          <p class="sr-only" role="status" aria-live="polite" data-playground-status></p>
+        </div>
+
+        <div class="achievement-playground achievement-playground--streaks reveal" role="group" aria-labelledby="streak-title" aria-describedby="streak-instructions">
+          <div class="achievement-playground__chrome">
+            <p id="streak-title" class="achievement-playground__title">Practice / streak archive</p>
+            <p class="achievement-playground__count">02 / 02</p>
+          </div>
+          <div class="achievement-playground__foot">
+            <p id="streak-instructions" data-reduced-text="Motion is reduced; the two streak logs are set in place.">Drag a card to reshuffle the streaks. Use arrow keys when a card is focused.</p>
+            <p>354 active days · 82 max streak</p>
+          </div>
+          <button class="achievement-reset" type="button" aria-controls="streak-stage">Reset layout <span aria-hidden="true">↺</span></button>
+          <div id="streak-stage" class="achievement-stage achievement-stage--streaks">
+            <span class="achievement-stage__orbit" aria-hidden="true"></span>
+            <button class="achievement-tile streak-tile achievement-tile--leetcode-streak" type="button" data-tile aria-label="LeetCode submission heatmap showing 677 submissions in the past year, 354 active days, and an 82 day max streak. Drag to move, or use arrow keys.">
+              <span class="achievement-tile__eyebrow">LeetCode · 677 submissions</span>
+              <span class="achievement-tile__image"><img src="assets/photos/StreakPhotos/leetcodesteak.png" alt="" /></span>
+              <span class="achievement-tile__footer"><strong>354 active days</strong><span>82 max streak</span></span>
+            </button>
+            <button class="achievement-tile streak-tile achievement-tile--codechef-streak" type="button" data-tile aria-label="CodeChef daily submission heatmap showing sustained coding streak. Drag to move, or use arrow keys.">
+              <span class="achievement-tile__eyebrow">CodeChef · Daily cadence</span>
+              <span class="achievement-tile__image"><img src="assets/photos/StreakPhotos/codechef.png" alt="" /></span>
+              <span class="achievement-tile__footer"><strong>Streak log</strong><span>Daily practice</span></span>
+            </button>
+          </div>
+          <p class="sr-only" role="status" aria-live="polite" data-playground-status></p>
         </div>
       </section>
 
       <section id="contact" class="contact">
         <div class="contact-inner section-wrap">
           <p class="eyebrow reveal">05 / Have an idea?</p>
-          <a class="contact-link magnetic" href="mailto:hello@yourname.com"><span class="line"><span class="reveal-text">Let's make it</span></span><span class="line italic"><span class="reveal-text">matter. ↗</span></span></a>
+          <a class="contact-link magnetic" href="mailto:satyamchaturvedibbk@gmail.com"><span class="line"><span class="reveal-text">Let's make it</span></span><span class="line italic"><span class="reveal-text">matter. ↗</span></span></a>
           <div class="contact-foot reveal">
-            <a href="mailto:hello@yourname.com">hello@yourname.com</a>
-            <div><a href="#">LinkedIn</a><a href="#">Instagram</a><a href="#">Behance</a></div>
-            <p>© <span id="year"></span> Your Name</p>
+            <a href="mailto:satyamchaturvedibbk@gmail.com">satyamchaturvedibbk@gmail.com</a>
+            <div>
+              <a href="https://www.linkedin.com/in/satyamchaturvedi0237/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="https://github.com/caffeicsatyam" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+            <p>© <span id="year"></span> Satyam Chaturvedi</p>
           </div>
         </div>
       </section>

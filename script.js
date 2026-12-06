@@ -64,18 +64,19 @@ if (window.matchMedia('(pointer:fine)').matches && !reducedMotion) {
 
 document.querySelector('#year').textContent = new Date().getFullYear();
 
-const achievementPlayground = document.querySelector('.achievement-playground');
-const achievementStage = document.querySelector('#achievement-stage');
-const achievementReset = document.querySelector('.achievement-reset');
-const achievementInstructions = document.querySelector('#achievement-instructions');
+const clamp = (value, minimum, maximum) => Math.min(Math.max(value, minimum), maximum);
 
-if (achievementPlayground && achievementStage && achievementReset) {
-  const tiles = [...achievementStage.querySelectorAll('[data-tile]')];
+const initArchivePlayground = (playground) => {
+  const stage = playground.querySelector('.achievement-stage');
+  const resetButton = playground.querySelector('.achievement-reset');
+  const instructions = playground.querySelector('[data-reduced-text]');
+  const statusRegion = playground.querySelector('[data-playground-status]');
+  if (!stage || !resetButton) return;
+
+  const tiles = [...stage.querySelectorAll('[data-tile]')];
   const tileStates = new Map(tiles.map((tile) => [tile, { x: 0, y: 0, tilt: 0, frame: 0 }]));
   let highestLayer = tiles.length + 4;
   let activeDrag = null;
-
-  const clamp = (value, minimum, maximum) => Math.min(Math.max(value, minimum), maximum);
 
   const updateTile = (tile) => {
     const state = tileStates.get(tile);
@@ -87,7 +88,7 @@ if (achievementPlayground && achievementStage && achievementReset) {
   const getBounds = (tile) => {
     const state = tileStates.get(tile);
     const tileRect = tile.getBoundingClientRect();
-    const stageRect = achievementStage.getBoundingClientRect();
+    const stageRect = stage.getBoundingClientRect();
 
     return {
       minimumX: state.x + stageRect.left - tileRect.left,
@@ -160,9 +161,20 @@ if (achievementPlayground && achievementStage && achievementReset) {
     state.frame = requestAnimationFrame(step);
   };
 
+  const clearDrag = () => {
+    if (!activeDrag) return;
+    const { tile } = activeDrag;
+    activeDrag = null;
+    playground.classList.remove('is-dragging');
+    tile.classList.remove('is-dragging');
+    const state = tileStates.get(tile);
+    state.tilt = 0;
+    updateTile(tile);
+  };
+
   const resetTiles = () => {
     activeDrag = null;
-    achievementPlayground.classList.remove('is-dragging');
+    playground.classList.remove('is-dragging');
     highestLayer = tiles.length + 4;
     tiles.forEach((tile, index) => {
       stopMotion(tile);
@@ -170,15 +182,17 @@ if (achievementPlayground && achievementStage && achievementReset) {
       state.x = 0;
       state.y = 0;
       state.tilt = 0;
+      tile.classList.remove('is-dragging');
       tile.style.zIndex = index + 2;
       updateTile(tile);
     });
+    if (statusRegion) statusRegion.textContent = 'Card layout reset.';
   };
 
-  achievementReset.addEventListener('click', resetTiles);
+  resetButton.addEventListener('click', resetTiles);
 
   if (reducedMotion) {
-    achievementInstructions.textContent = 'Motion is reduced; the four milestones are set in place.';
+    if (instructions?.dataset.reducedText) instructions.textContent = instructions.dataset.reducedText;
   } else {
     tiles.forEach((tile) => {
       tile.addEventListener('pointerdown', (event) => {
@@ -203,7 +217,7 @@ if (achievementPlayground && achievementStage && achievementReset) {
           velocityX: 0,
           velocityY: 0,
         };
-        achievementPlayground.classList.add('is-dragging');
+        playground.classList.add('is-dragging');
         tile.classList.add('is-dragging');
       });
 
@@ -234,7 +248,7 @@ if (achievementPlayground && achievementStage && achievementReset) {
         const velocityX = stale ? activeDrag.velocityX * 0.15 : activeDrag.velocityX;
         const velocityY = stale ? activeDrag.velocityY * 0.15 : activeDrag.velocityY;
         activeDrag = null;
-        achievementPlayground.classList.remove('is-dragging');
+        playground.classList.remove('is-dragging');
         tile.classList.remove('is-dragging');
         if (tile.hasPointerCapture(event.pointerId)) tile.releasePointerCapture(event.pointerId);
         throwTile(tile, velocityX, velocityY);
@@ -242,6 +256,7 @@ if (achievementPlayground && achievementStage && achievementReset) {
 
       tile.addEventListener('pointerup', releaseTile);
       tile.addEventListener('pointercancel', releaseTile);
+      tile.addEventListener('lostpointercapture', clearDrag);
       tile.addEventListener('keydown', (event) => {
         const moves = { ArrowLeft: [-28, 0], ArrowRight: [28, 0], ArrowUp: [0, -28], ArrowDown: [0, 28] };
         const move = moves[event.key];
@@ -257,7 +272,11 @@ if (achievementPlayground && achievementStage && achievementReset) {
         updateTile(tile);
       });
     });
+
+    window.addEventListener('blur', clearDrag);
   }
 
   window.addEventListener('resize', () => tiles.forEach(keepTileInStage));
-}
+};
+
+document.querySelectorAll('.achievement-playground').forEach(initArchivePlayground);
