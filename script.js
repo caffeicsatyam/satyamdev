@@ -64,13 +64,14 @@ if (window.matchMedia('(pointer:fine)').matches && !reducedMotion) {
 
 document.querySelector('#year').textContent = new Date().getFullYear();
 
+const achievementPlayground = document.querySelector('.achievement-playground');
 const achievementStage = document.querySelector('#achievement-stage');
 const achievementReset = document.querySelector('.achievement-reset');
 const achievementInstructions = document.querySelector('#achievement-instructions');
 
-if (achievementStage && achievementReset) {
+if (achievementPlayground && achievementStage && achievementReset) {
   const tiles = [...achievementStage.querySelectorAll('[data-tile]')];
-  const tileStates = new Map(tiles.map((tile) => [tile, { x: 0, y: 0, frame: 0 }]));
+  const tileStates = new Map(tiles.map((tile) => [tile, { x: 0, y: 0, tilt: 0, frame: 0 }]));
   let highestLayer = tiles.length + 4;
   let activeDrag = null;
 
@@ -80,6 +81,7 @@ if (achievementStage && achievementReset) {
     const state = tileStates.get(tile);
     tile.style.setProperty('--offset-x', `${state.x}px`);
     tile.style.setProperty('--offset-y', `${state.y}px`);
+    tile.style.setProperty('--drag-tilt', `${state.tilt}deg`);
   };
 
   const getBounds = (tile) => {
@@ -119,29 +121,37 @@ if (achievementStage && achievementReset) {
     const state = tileStates.get(tile);
     let speedX = velocityX;
     let speedY = velocityY;
+    let lastTime = performance.now();
     tile.classList.add('is-moving');
 
-    const step = () => {
+    const step = (now) => {
+      const dt = Math.min((now - lastTime) / 16.667, 2.5);
+      lastTime = now;
       const bounds = getBounds(tile);
-      state.x += speedX;
-      state.y += speedY;
+      state.x += speedX * dt;
+      state.y += speedY * dt;
 
       if (state.x < bounds.minimumX || state.x > bounds.maximumX) {
         state.x = clamp(state.x, bounds.minimumX, bounds.maximumX);
-        speedX *= -0.38;
+        speedX *= -0.4;
       }
       if (state.y < bounds.minimumY || state.y > bounds.maximumY) {
         state.y = clamp(state.y, bounds.minimumY, bounds.maximumY);
-        speedY *= -0.38;
+        speedY *= -0.4;
       }
 
-      speedX *= 0.91;
-      speedY *= 0.91;
+      const decay = Math.pow(0.92, dt);
+      speedX *= decay;
+      speedY *= decay;
+      const targetTilt = clamp(speedX * 0.5, -8, 8);
+      state.tilt += (targetTilt - state.tilt) * Math.min(0.24 * dt, 1);
       updateTile(tile);
 
-      if (Math.abs(speedX) + Math.abs(speedY) < 0.16) {
+      if (Math.abs(speedX) + Math.abs(speedY) < 0.14) {
         state.frame = 0;
+        state.tilt = 0;
         tile.classList.remove('is-moving');
+        updateTile(tile);
         return;
       }
       state.frame = requestAnimationFrame(step);
@@ -152,12 +162,14 @@ if (achievementStage && achievementReset) {
 
   const resetTiles = () => {
     activeDrag = null;
+    achievementPlayground.classList.remove('is-dragging');
     highestLayer = tiles.length + 4;
     tiles.forEach((tile, index) => {
       stopMotion(tile);
       const state = tileStates.get(tile);
       state.x = 0;
       state.y = 0;
+      state.tilt = 0;
       tile.style.zIndex = index + 2;
       updateTile(tile);
     });
@@ -166,7 +178,7 @@ if (achievementStage && achievementReset) {
   achievementReset.addEventListener('click', resetTiles);
 
   if (reducedMotion) {
-    achievementInstructions.textContent = 'Motion is reduced; the three milestones are set in place.';
+    achievementInstructions.textContent = 'Motion is reduced; the four milestones are set in place.';
   } else {
     tiles.forEach((tile) => {
       tile.addEventListener('pointerdown', (event) => {
@@ -191,6 +203,7 @@ if (achievementStage && achievementReset) {
           velocityX: 0,
           velocityY: 0,
         };
+        achievementPlayground.classList.add('is-dragging');
         tile.classList.add('is-dragging');
       });
 
@@ -198,12 +211,17 @@ if (achievementStage && achievementReset) {
         if (!activeDrag || activeDrag.tile !== tile || activeDrag.pointerId !== event.pointerId) return;
         const state = tileStates.get(tile);
         const bounds = getBounds(tile);
-        const elapsed = Math.max(event.timeStamp - activeDrag.previousTime, 1);
+        const elapsed = Math.max(event.timeStamp - activeDrag.previousTime, 4);
 
         state.x = clamp(activeDrag.originX + event.clientX - activeDrag.startX, bounds.minimumX, bounds.maximumX);
         state.y = clamp(activeDrag.originY + event.clientY - activeDrag.startY, bounds.minimumY, bounds.maximumY);
-        activeDrag.velocityX = clamp(((event.clientX - activeDrag.previousX) / elapsed) * 16, -18, 18);
-        activeDrag.velocityY = clamp(((event.clientY - activeDrag.previousY) / elapsed) * 16, -18, 18);
+
+        const instantVx = clamp(((event.clientX - activeDrag.previousX) / elapsed) * 16, -20, 20);
+        const instantVy = clamp(((event.clientY - activeDrag.previousY) / elapsed) * 16, -20, 20);
+        activeDrag.velocityX = activeDrag.velocityX * 0.45 + instantVx * 0.55;
+        activeDrag.velocityY = activeDrag.velocityY * 0.45 + instantVy * 0.55;
+        state.tilt += (clamp(activeDrag.velocityX * 0.45, -8, 8) - state.tilt) * 0.35;
+
         activeDrag.previousX = event.clientX;
         activeDrag.previousY = event.clientY;
         activeDrag.previousTime = event.timeStamp;
@@ -212,8 +230,11 @@ if (achievementStage && achievementReset) {
 
       const releaseTile = (event) => {
         if (!activeDrag || activeDrag.tile !== tile || activeDrag.pointerId !== event.pointerId) return;
-        const { velocityX, velocityY } = activeDrag;
+        const stale = event.timeStamp - activeDrag.previousTime > 90;
+        const velocityX = stale ? activeDrag.velocityX * 0.15 : activeDrag.velocityX;
+        const velocityY = stale ? activeDrag.velocityY * 0.15 : activeDrag.velocityY;
         activeDrag = null;
+        achievementPlayground.classList.remove('is-dragging');
         tile.classList.remove('is-dragging');
         if (tile.hasPointerCapture(event.pointerId)) tile.releasePointerCapture(event.pointerId);
         throwTile(tile, velocityX, velocityY);
@@ -232,6 +253,7 @@ if (achievementStage && achievementReset) {
         const bounds = getBounds(tile);
         state.x = clamp(state.x + move[0], bounds.minimumX, bounds.maximumX);
         state.y = clamp(state.y + move[1], bounds.minimumY, bounds.maximumY);
+        state.tilt = 0;
         updateTile(tile);
       });
     });
