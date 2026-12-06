@@ -280,3 +280,49 @@ const initArchivePlayground = (playground) => {
 };
 
 document.querySelectorAll('.achievement-playground').forEach(initArchivePlayground);
+
+const initWorkStack = (stack) => {
+  const cards = [...stack.querySelectorAll('.project')];
+  if (!cards.length) return;
+
+  cards.forEach((card, index) => card.style.setProperty('--card-index', index));
+  if (reducedMotion) return;
+
+  let frame = 0;
+
+  const updateStack = () => {
+    frame = 0;
+    // Batch layout reads before writing CSS properties to avoid layout thrashing.
+    const metrics = cards.map((card) => ({
+      card,
+      top: card.getBoundingClientRect().top,
+      height: card.offsetHeight,
+    }));
+
+    const stepBase = window.innerWidth <= 700 ? 26 : 36;
+
+    for (let i = 0; i < metrics.length; i += 1) {
+      const current = metrics[i];
+      let depth = 0;
+
+      for (let j = i + 1; j < metrics.length; j += 1) {
+        const later = metrics[j];
+        const step = Math.max((j - i) * stepBase, 1);
+        const overlap = clamp((current.top + current.height - later.top) / Math.max(current.height - step, 1), 0, 1);
+        depth += overlap;
+      }
+
+      current.card.style.setProperty('--stack-progress', clamp(depth, 0, 3).toFixed(4));
+    }
+  };
+
+  const requestUpdate = () => {
+    if (!frame) frame = requestAnimationFrame(updateStack);
+  };
+
+  updateStack();
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate);
+};
+
+document.querySelectorAll('[data-work-stack]').forEach(initWorkStack);
