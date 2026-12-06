@@ -104,44 +104,36 @@
       <section id="practice" class="practice section-wrap">
         <div class="section-heading reveal">
           <p class="eyebrow">04 / Evidence of practice</p>
-          <p class="heading-note">Consistency is part of the work—not an afterthought.</p>
+          <p class="heading-note">Three milestones from a practice built one difficult problem at a time.</p>
         </div>
-        <div class="badge-archive reveal" role="group" aria-labelledby="badge-archive-title">
-          <div class="badge-archive__chrome">
-            <p id="badge-archive-title" class="badge-archive__title">LeetCode / badge archive</p>
-            <p class="badge-archive__count">04 / 04</p>
+        <div class="achievement-playground reveal" role="group" aria-labelledby="achievement-title" aria-describedby="achievement-instructions">
+          <div class="achievement-playground__chrome">
+            <p id="achievement-title" class="achievement-playground__title">LeetCode / moving archive</p>
+            <p class="achievement-playground__count">03 / 03</p>
           </div>
-          <p class="badge-archive__note">A few durable receipts from showing up.</p>
-          <span class="badge-archive__mark" aria-hidden="true">LC<br />24—26</span>
-          <figure class="badge-tile badge-tile--365">
-            <img src="assets/photos/LeetcodeBadges/365days.png" alt="LeetCode 365 Days Badge awarded to Satyam" />
-            <figcaption>365 Days <span>Milestone</span></figcaption>
-          </figure>
-          <figure class="badge-tile badge-tile--500">
-            <img src="assets/photos/LeetcodeBadges/500days.png" alt="LeetCode 500 Days Badge awarded to Satyam" />
-            <figcaption>500 Days <span>Milestone</span></figcaption>
-          </figure>
-          <figure class="badge-tile badge-tile--annual">
-            <img src="assets/photos/LeetcodeBadges/annualBadge.png" alt="LeetCode Annual Badge 2026 awarded to Satyam for 300 plus active days" />
-            <figcaption>2026 <span>Annual badge</span></figcaption>
-          </figure>
-          <figure class="badge-tile badge-tile--200">
-            <img src="assets/photos/LeetcodeBadges/download%20(2).png" alt="LeetCode 200 Days Badge 2026 awarded to Satyam" />
-            <figcaption>200 Days <span>2026</span></figcaption>
-          </figure>
-        </div>
-        <div class="practice-intro">
-          <div class="streak-archive reveal">
-            <figure class="streak-current">
-              <img src="assets/photos/StreakPhotos/image.png" alt="LeetCode contribution chart showing 677 submissions in the past year and 354 active days" />
-              <figcaption>677 submissions / 354 active days</figcaption>
-            </figure>
-            <figure class="streak-origin">
-              <img src="assets/photos/StreakPhotos/Screenshot%202024-12-10%20214342.png" alt="Earlier LeetCode coding streak record from December 2024" />
-              <figcaption>Archive / December 2024</figcaption>
-            </figure>
+          <div class="achievement-playground__foot">
+            <p id="achievement-instructions">Drag a card to reshuffle the archive. Use arrow keys when a card is focused.</p>
+            <p>677 submissions / 354 active days</p>
           </div>
-          <p class="practice-statement reveal">A long-running coding practice keeps the work sharp: systems thinking, pattern recognition, and a habit of finishing the difficult part.</p>
+          <button class="achievement-reset" type="button" aria-controls="achievement-stage">Reset layout <span aria-hidden="true">↺</span></button>
+          <div id="achievement-stage" class="achievement-stage">
+            <span class="achievement-stage__orbit" aria-hidden="true"></span>
+            <button class="achievement-tile achievement-tile--365" type="button" data-tile aria-label="365 Days milestone. Drag to move, or use arrow keys.">
+              <span class="achievement-tile__eyebrow">A year of return</span>
+              <span class="achievement-tile__image"><img src="assets/photos/LeetcodeBadges/365days.png" alt="" /></span>
+              <span class="achievement-tile__footer"><strong>365 Days</strong><span>Milestone</span></span>
+            </button>
+            <button class="achievement-tile achievement-tile--500" type="button" data-tile aria-label="500 Days milestone. Drag to move, or use arrow keys.">
+              <span class="achievement-tile__eyebrow">Keep the loop open</span>
+              <span class="achievement-tile__image"><img src="assets/photos/LeetcodeBadges/500days.png" alt="" /></span>
+              <span class="achievement-tile__footer"><strong>500 Days</strong><span>Milestone</span></span>
+            </button>
+            <button class="achievement-tile achievement-tile--annual" type="button" data-tile aria-label="2026 annual badge for 300 plus active days. Drag to move, or use arrow keys.">
+              <span class="achievement-tile__eyebrow">2026 in practice</span>
+              <span class="achievement-tile__image"><img src="assets/photos/LeetcodeBadges/annualBadge.png" alt="" /></span>
+              <span class="achievement-tile__footer"><strong>300+ days</strong><span>Annual badge</span></span>
+            </button>
+          </div>
         </div>
       </section>
 

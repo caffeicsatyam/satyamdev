@@ -63,3 +63,179 @@ if (window.matchMedia('(pointer:fine)').matches && !reducedMotion) {
 }
 
 document.querySelector('#year').textContent = new Date().getFullYear();
+
+const achievementStage = document.querySelector('#achievement-stage');
+const achievementReset = document.querySelector('.achievement-reset');
+const achievementInstructions = document.querySelector('#achievement-instructions');
+
+if (achievementStage && achievementReset) {
+  const tiles = [...achievementStage.querySelectorAll('[data-tile]')];
+  const tileStates = new Map(tiles.map((tile) => [tile, { x: 0, y: 0, frame: 0 }]));
+  let highestLayer = tiles.length + 4;
+  let activeDrag = null;
+
+  const clamp = (value, minimum, maximum) => Math.min(Math.max(value, minimum), maximum);
+
+  const updateTile = (tile) => {
+    const state = tileStates.get(tile);
+    tile.style.setProperty('--offset-x', `${state.x}px`);
+    tile.style.setProperty('--offset-y', `${state.y}px`);
+  };
+
+  const getBounds = (tile) => {
+    const state = tileStates.get(tile);
+    const tileRect = tile.getBoundingClientRect();
+    const stageRect = achievementStage.getBoundingClientRect();
+
+    return {
+      minimumX: state.x + stageRect.left - tileRect.left,
+      maximumX: state.x + stageRect.right - tileRect.right,
+      minimumY: state.y + stageRect.top - tileRect.top,
+      maximumY: state.y + stageRect.bottom - tileRect.bottom,
+    };
+  };
+
+  const keepTileInStage = (tile) => {
+    const state = tileStates.get(tile);
+    const bounds = getBounds(tile);
+    state.x = clamp(state.x, bounds.minimumX, bounds.maximumX);
+    state.y = clamp(state.y, bounds.minimumY, bounds.maximumY);
+    updateTile(tile);
+  };
+
+  const bringToFront = (tile) => {
+    highestLayer += 1;
+    tile.style.zIndex = highestLayer;
+  };
+
+  const stopMotion = (tile) => {
+    const state = tileStates.get(tile);
+    if (state.frame) cancelAnimationFrame(state.frame);
+    state.frame = 0;
+    tile.classList.remove('is-moving');
+  };
+
+  const throwTile = (tile, velocityX, velocityY) => {
+    const state = tileStates.get(tile);
+    let speedX = velocityX;
+    let speedY = velocityY;
+    tile.classList.add('is-moving');
+
+    const step = () => {
+      const bounds = getBounds(tile);
+      state.x += speedX;
+      state.y += speedY;
+
+      if (state.x < bounds.minimumX || state.x > bounds.maximumX) {
+        state.x = clamp(state.x, bounds.minimumX, bounds.maximumX);
+        speedX *= -0.38;
+      }
+      if (state.y < bounds.minimumY || state.y > bounds.maximumY) {
+        state.y = clamp(state.y, bounds.minimumY, bounds.maximumY);
+        speedY *= -0.38;
+      }
+
+      speedX *= 0.91;
+      speedY *= 0.91;
+      updateTile(tile);
+
+      if (Math.abs(speedX) + Math.abs(speedY) < 0.16) {
+        state.frame = 0;
+        tile.classList.remove('is-moving');
+        return;
+      }
+      state.frame = requestAnimationFrame(step);
+    };
+
+    state.frame = requestAnimationFrame(step);
+  };
+
+  const resetTiles = () => {
+    activeDrag = null;
+    highestLayer = tiles.length + 4;
+    tiles.forEach((tile, index) => {
+      stopMotion(tile);
+      const state = tileStates.get(tile);
+      state.x = 0;
+      state.y = 0;
+      tile.style.zIndex = index + 2;
+      updateTile(tile);
+    });
+  };
+
+  achievementReset.addEventListener('click', resetTiles);
+
+  if (reducedMotion) {
+    achievementInstructions.textContent = 'Motion is reduced; the three milestones are set in place.';
+  } else {
+    tiles.forEach((tile) => {
+      tile.addEventListener('pointerdown', (event) => {
+        if (event.button !== 0) return;
+        event.preventDefault();
+        stopMotion(tile);
+        bringToFront(tile);
+        tile.focus({ preventScroll: true });
+        tile.setPointerCapture(event.pointerId);
+
+        const state = tileStates.get(tile);
+        activeDrag = {
+          tile,
+          pointerId: event.pointerId,
+          startX: event.clientX,
+          startY: event.clientY,
+          originX: state.x,
+          originY: state.y,
+          previousX: event.clientX,
+          previousY: event.clientY,
+          previousTime: event.timeStamp,
+          velocityX: 0,
+          velocityY: 0,
+        };
+        tile.classList.add('is-dragging');
+      });
+
+      tile.addEventListener('pointermove', (event) => {
+        if (!activeDrag || activeDrag.tile !== tile || activeDrag.pointerId !== event.pointerId) return;
+        const state = tileStates.get(tile);
+        const bounds = getBounds(tile);
+        const elapsed = Math.max(event.timeStamp - activeDrag.previousTime, 1);
+
+        state.x = clamp(activeDrag.originX + event.clientX - activeDrag.startX, bounds.minimumX, bounds.maximumX);
+        state.y = clamp(activeDrag.originY + event.clientY - activeDrag.startY, bounds.minimumY, bounds.maximumY);
+        activeDrag.velocityX = clamp(((event.clientX - activeDrag.previousX) / elapsed) * 16, -18, 18);
+        activeDrag.velocityY = clamp(((event.clientY - activeDrag.previousY) / elapsed) * 16, -18, 18);
+        activeDrag.previousX = event.clientX;
+        activeDrag.previousY = event.clientY;
+        activeDrag.previousTime = event.timeStamp;
+        updateTile(tile);
+      });
+
+      const releaseTile = (event) => {
+        if (!activeDrag || activeDrag.tile !== tile || activeDrag.pointerId !== event.pointerId) return;
+        const { velocityX, velocityY } = activeDrag;
+        activeDrag = null;
+        tile.classList.remove('is-dragging');
+        if (tile.hasPointerCapture(event.pointerId)) tile.releasePointerCapture(event.pointerId);
+        throwTile(tile, velocityX, velocityY);
+      };
+
+      tile.addEventListener('pointerup', releaseTile);
+      tile.addEventListener('pointercancel', releaseTile);
+      tile.addEventListener('keydown', (event) => {
+        const moves = { ArrowLeft: [-28, 0], ArrowRight: [28, 0], ArrowUp: [0, -28], ArrowDown: [0, 28] };
+        const move = moves[event.key];
+        if (!move) return;
+        event.preventDefault();
+        stopMotion(tile);
+        bringToFront(tile);
+        const state = tileStates.get(tile);
+        const bounds = getBounds(tile);
+        state.x = clamp(state.x + move[0], bounds.minimumX, bounds.maximumX);
+        state.y = clamp(state.y + move[1], bounds.minimumY, bounds.maximumY);
+        updateTile(tile);
+      });
+    });
+  }
+
+  window.addEventListener('resize', () => tiles.forEach(keepTileInStage));
+}
