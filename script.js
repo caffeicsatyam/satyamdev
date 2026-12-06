@@ -64,405 +64,138 @@ if (window.matchMedia('(pointer:fine)').matches && !reducedMotion) {
 
 document.querySelector('#year').textContent = new Date().getFullYear();
 
-const EXPERIENCE_PHASES = [
-  {
-    mode: 'software',
-    badge: 'Phase 01 · Software Matrix',
-    counter: '01 / 02',
-    summary: 'Jun — Oct 2026 · Software / Training',
-  },
-  {
-    mode: 'ai',
-    badge: 'Phase 02 · Virtual AI Field',
-    counter: '02 / 02',
-    summary: 'Oct — Dec 2026 · Virtual / AI',
-  },
-];
+function initExperienceLedger() {
+  const seam = document.querySelector('[data-exp-seam]');
+  const rows = Array.from(document.querySelectorAll('[data-exp-row]'));
+  if (!seam || rows.length === 0) return;
 
-function buildExperienceNodes() {
-  const rings = [
-    { count: 1, radius: 0, speed: 0 },
-    { count: 11, radius: 0.36, speed: 0.22 },
-    { count: 21, radius: 0.68, speed: -0.14 },
-    { count: 31, radius: 1.0, speed: 0.09 },
-  ];
-  const nodes = [];
-  let ringIndex = 0;
-  let ringOffset = 0;
+  let pointerHovering = false;
 
-  for (let i = 0; i < 64; i += 1) {
-    while (ringOffset >= rings[ringIndex].count) {
-      ringOffset -= rings[ringIndex].count;
-      ringIndex += 1;
-    }
-    const ring = rings[ringIndex];
-    const col = i % 8;
-    const row = Math.floor(i / 8);
-    nodes.push({
-      gx: (col / 7 - 0.5) * 2,
-      gy: (row / 7 - 0.5) * 2,
-      orbitRadius: ring.radius,
-      orbitAngle: (ringOffset / ring.count) * Math.PI * 2 + ringIndex * 0.45,
-      orbitSpeed: ring.speed,
-      phaseOffset: i * 0.37,
-      px: 0,
-      py: 0,
-      localU: 0,
+  const setActiveRow = (index) => {
+    const active = String(index);
+    seam.dataset.active = active;
+    rows.forEach((row) => {
+      row.classList.toggle('is-active', row.dataset.expRow === active);
     });
-    ringOffset += 1;
-  }
-  return nodes;
-}
-
-function mixChannel(a, b, t) {
-  return Math.round(a + (b - a) * t);
-}
-
-function initExperienceShowcase() {
-  const section = document.querySelector('#experience');
-  const canvas = document.querySelector('[data-experience-canvas]');
-  const viewport = document.querySelector('[data-exp-viewport]');
-  if (!section || !canvas || !viewport) return;
-
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-
-  const instrument = section.querySelector('[data-exp-instrument]');
-  const badgeEl = section.querySelector('[data-exp-badge]');
-  const counterEl = section.querySelector('[data-exp-counter]');
-  const summaryEl = section.querySelector('[data-exp-summary]');
-  const telemetryEl = section.querySelector('[data-exp-telemetry]');
-  const selectButtons = Array.from(section.querySelectorAll('[data-exp-select]'));
-  const entryCards = Array.from(section.querySelectorAll('[data-exp-entry]'));
-  const cycleButton = section.querySelector('[data-exp-cycle]');
-
-  const nodes = buildExperienceNodes();
-  const pointer = { active: false, x: 0, y: 0 };
-  let activeIndex = 0;
-  let morph = 0;
-  let targetMorph = 0;
-  let width = 0;
-  let height = 0;
-  let isVisible = false;
-  let rafId = 0;
-
-  const resizeCanvas = () => {
-    const bounds = viewport.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = Math.max(1, bounds.width);
-    height = Math.max(1, bounds.height);
-    canvas.width = Math.floor(width * dpr);
-    canvas.height = Math.floor(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (reducedMotion) renderFrame(0);
   };
 
-  const renderFrame = (timeMs) => {
-    if (width <= 1 || height <= 1) return;
-    const t = timeMs * 0.001;
-
-    if (!reducedMotion) {
-      const delta = targetMorph - morph;
-      morph = Math.abs(delta) < 0.001 ? targetMorph : morph + delta * 0.085;
-    } else {
-      morph = targetMorph;
-    }
-
-    ctx.clearRect(0, 0, width, height);
-
-    const cx = width * 0.5;
-    const cy = height * 0.5;
-    const radius = Math.min(width, height) * 0.36;
-    const accentR = mixChannel(252, 212, morph);
-    const accentG = mixChannel(91, 255, morph);
-    const accentB = mixChannel(48, 78, morph);
-
-    // Subtle structural guides: crosshair for grid, concentric circles for orbital mode.
-    ctx.save();
-    ctx.strokeStyle = `rgba(242, 240, 233, ${0.08 * (1 - morph)})`;
-    ctx.lineWidth = 1;
-    if (1 - morph > 0.02) {
-      ctx.beginPath();
-      ctx.moveTo(cx - radius * 1.15, cy);
-      ctx.lineTo(cx + radius * 1.15, cy);
-      ctx.moveTo(cx, cy - radius * 1.15);
-      ctx.lineTo(cx, cy + radius * 1.15);
-      ctx.stroke();
-    }
-    if (morph > 0.02) {
-      ctx.strokeStyle = `rgba(212, 255, 78, ${0.1 * morph})`;
-      [0.36, 0.68, 1.0].forEach((r) => {
-        ctx.beginPath();
-        ctx.arc(cx, cy, radius * r, 0, Math.PI * 2);
-        ctx.stroke();
-      });
-    }
-    ctx.restore();
-
-    const repelRadius = radius * 0.55;
-    const scanPhase = ((t * 0.45) % 2.4) - 1.2;
-
-    for (let i = 0; i < nodes.length; i += 1) {
-      const node = nodes[i];
-      const stagger = (i / (nodes.length - 1)) * 0.32;
-      const raw = Math.max(0, Math.min(1, morph * 1.32 - stagger));
-      const u = raw * raw * (3 - 2 * raw);
-      node.localU = u;
-
-      const angle = node.orbitAngle + (reducedMotion ? 0 : t * node.orbitSpeed);
-      const breathe = reducedMotion ? 0 : Math.sin(t * 1.2 + node.phaseOffset) * 0.025;
-      const ox = Math.cos(angle) * (node.orbitRadius + breathe);
-      const oy = Math.sin(angle) * (node.orbitRadius + breathe);
-
-      const bx = node.gx + (ox - node.gx) * u;
-      const by = node.gy + (oy - node.gy) * u;
-
-      let x = cx + bx * radius;
-      let y = cy + by * radius;
-
-      if (pointer.active) {
-        const dx = x - pointer.x;
-        const dy = y - pointer.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist > 0.5 && dist < repelRadius) {
-          const push = Math.pow(1 - dist / repelRadius, 2) * 20;
-          x += (dx / dist) * push;
-          y += (dy / dist) * push;
-        }
-      }
-
-      node.px = x;
-      node.py = y;
-    }
-
-    // Mode 0 orthogonal grid lattice with traveling horizontal scan pulse.
-    if (1 - morph > 0.02) {
-      const gridAlpha = (1 - morph) * 0.24;
-      ctx.lineWidth = 1;
-      for (let row = 0; row < 8; row += 1) {
-        for (let col = 0; col < 8; col += 1) {
-          const idx = row * 8 + col;
-          const a = nodes[idx];
-          const rowPulse = Math.max(0, 1 - Math.abs(a.gy - scanPhase) * 2.2);
-          ctx.strokeStyle = rowPulse > 0.1
-            ? `rgba(252, 91, 48, ${(0.18 + rowPulse * 0.48) * (1 - morph)})`
-            : `rgba(242, 240, 233, ${gridAlpha * 0.55})`;
-
-          if (col < 7) {
-            const b = nodes[idx + 1];
-            ctx.beginPath();
-            ctx.moveTo(a.px, a.py);
-            ctx.lineTo(b.px, b.py);
-            ctx.stroke();
-          }
-          if (row < 7) {
-            const c = nodes[idx + 8];
-            ctx.beginPath();
-            ctx.moveTo(a.px, a.py);
-            ctx.lineTo(c.px, c.py);
-            ctx.stroke();
-          }
-        }
-      }
-    }
-
-    // Mode 1 orbital proximity manifold links.
-    if (morph > 0.02) {
-      const linkDist = radius * 0.45;
-      ctx.lineWidth = 1;
-      for (let i = 0; i < nodes.length; i += 1) {
-        const a = nodes[i];
-        for (let j = i + 1; j < nodes.length; j += 1) {
-          const b = nodes[j];
-          const d = Math.hypot(a.px - b.px, a.py - b.py);
-          if (d < linkDist) {
-            const strength = (1 - d / linkDist) * morph * 0.36;
-            ctx.strokeStyle = `rgba(212, 255, 78, ${strength})`;
-            ctx.beginPath();
-            ctx.moveTo(a.px, a.py);
-            ctx.lineTo(b.px, b.py);
-            ctx.stroke();
-          }
-        }
-      }
-    }
-
-    // Pointer vector tethers to nearest 5 nodes.
-    if (pointer.active) {
-      const nearest = nodes
-        .map((node) => ({ node, dist: Math.hypot(node.px - pointer.x, node.py - pointer.y) }))
-        .sort((a, b) => a.dist - b.dist)
-        .slice(0, 5);
-
-      ctx.strokeStyle = `rgba(${accentR}, ${accentG}, ${accentB}, 0.52)`;
-      ctx.lineWidth = 1;
-      nearest.forEach(({ node }) => {
-        ctx.beginPath();
-        ctx.moveTo(pointer.x, pointer.y);
-        ctx.lineTo(node.px, node.py);
-        ctx.stroke();
-      });
-
-      ctx.beginPath();
-      ctx.arc(pointer.x, pointer.y, 5, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(${accentR}, ${accentG}, ${accentB}, 0.85)`;
-      ctx.stroke();
-    }
-
-    // Render morphing nodes (square lattice -> circular orbital nodes).
-    for (let i = 0; i < nodes.length; i += 1) {
-      const node = nodes[i];
-      const u = node.localU;
-      const scanEnergy = Math.max(0, 1 - Math.abs(node.gy - scanPhase) * 2.4) * (1 - u);
-      const isHighlight = i % 5 === 0 || scanEnergy > 0.35;
-      const size = (isHighlight ? 4.2 : 2.6) + scanEnergy * 1.4;
-
-      if (u < 0.5) {
-        ctx.save();
-        ctx.translate(node.px, node.py);
-        ctx.rotate(u * (Math.PI * 0.5));
-        ctx.fillStyle = isHighlight
-          ? `rgba(${accentR}, ${accentG}, ${accentB}, ${0.78 + scanEnergy * 0.22})`
-          : 'rgba(242, 240, 233, 0.72)';
-        const side = size * (1.5 - u * 0.35);
-        ctx.fillRect(-side * 0.5, -side * 0.5, side, side);
-        ctx.restore();
-      } else {
-        ctx.beginPath();
-        ctx.arc(node.px, node.py, size * 0.85, 0, Math.PI * 2);
-        ctx.fillStyle = isHighlight
-          ? `rgba(${accentR}, ${accentG}, ${accentB}, 0.92)`
-          : 'rgba(242, 240, 233, 0.78)';
-        ctx.fill();
-
-        if (i % 7 === 0) {
-          ctx.beginPath();
-          ctx.arc(node.px, node.py, size * 1.9, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(${accentR}, ${accentG}, ${accentB}, ${0.35 * u})`;
-          ctx.lineWidth = 1;
-          ctx.stroke();
-        }
-      }
-    }
-  };
-
-  const stopLoop = () => {
-    if (rafId) {
-      cancelAnimationFrame(rafId);
-      rafId = 0;
-    }
-  };
-
-  const tick = (timeMs) => {
-    renderFrame(timeMs);
-    if (isVisible && !document.hidden && !reducedMotion) {
-      rafId = requestAnimationFrame(tick);
-    } else {
-      rafId = 0;
-    }
-  };
-
-  const startLoop = () => {
-    if (reducedMotion) {
-      renderFrame(0);
-      return;
-    }
-    if (!rafId && isVisible && !document.hidden) {
-      rafId = requestAnimationFrame(tick);
-    }
-  };
-
-  const setActiveExperience = (nextIndex) => {
-    const clamped = nextIndex === 1 ? 1 : 0;
-    activeIndex = clamped;
-    targetMorph = clamped;
-    const phase = EXPERIENCE_PHASES[clamped];
-
-    if (instrument) instrument.dataset.mode = phase.mode;
-    if (badgeEl) badgeEl.textContent = phase.badge;
-    if (counterEl) counterEl.textContent = phase.counter;
-    if (summaryEl) summaryEl.textContent = phase.summary;
-
-    selectButtons.forEach((button) => {
-      const matches = Number(button.dataset.expSelect) === clamped;
-      button.classList.toggle('is-active', matches);
-      button.setAttribute('aria-pressed', String(matches));
+  rows.forEach((row) => {
+    row.addEventListener('pointerenter', () => {
+      pointerHovering = true;
+      setActiveRow(row.dataset.expRow);
     });
-
-    entryCards.forEach((card) => {
-      const matches = Number(card.dataset.expEntry) === clamped;
-      card.classList.toggle('is-active', matches);
-    });
-
-    if (reducedMotion) renderFrame(0);
-  };
-
-  selectButtons.forEach((button) => {
-    button.addEventListener('click', (event) => {
-      event.stopPropagation();
-      setActiveExperience(Number(button.dataset.expSelect));
+    row.addEventListener('pointerleave', () => {
+      pointerHovering = false;
     });
   });
 
-  entryCards.forEach((card) => {
-    const idx = Number(card.dataset.expEntry);
-    card.addEventListener('click', () => setActiveExperience(idx));
-  });
-
-  cycleButton?.addEventListener('click', (event) => {
-    event.stopPropagation();
-    setActiveExperience((activeIndex + 1) % EXPERIENCE_PHASES.length);
-  });
-
-  viewport.addEventListener('click', () => {
-    setActiveExperience((activeIndex + 1) % EXPERIENCE_PHASES.length);
-  });
-
-  viewport.addEventListener('pointermove', (event) => {
-    const rect = viewport.getBoundingClientRect();
-    pointer.active = true;
-    pointer.x = event.clientX - rect.left;
-    pointer.y = event.clientY - rect.top;
-    if (telemetryEl && rect.width > 0 && rect.height > 0) {
-      const nx = ((pointer.x / rect.width) - 0.5) * 2;
-      const ny = ((pointer.y / rect.height) - 0.5) * 2;
-      const fmt = (value) => `${value >= 0 ? '+' : ''}${value.toFixed(2)}`;
-      telemetryEl.textContent = `VEC ${fmt(nx)} · ${fmt(ny)}`;
-    }
-    if (reducedMotion) renderFrame(0);
-  });
-
-  viewport.addEventListener('pointerleave', () => {
-    pointer.active = false;
-    if (telemetryEl) telemetryEl.textContent = 'Move pointer · Click to morph';
-    if (reducedMotion) renderFrame(0);
-  });
-
-  if ('ResizeObserver' in window) {
-    new ResizeObserver(resizeCanvas).observe(viewport);
-  } else {
-    window.addEventListener('resize', resizeCanvas);
-  }
-
-  const visibilityObserver = new IntersectionObserver(
-    (entries) => {
+  if (!reducedMotion) {
+    const focusObserver = new IntersectionObserver((entries) => {
+      if (pointerHovering) return;
       entries.forEach((entry) => {
-        isVisible = entry.isIntersecting;
-        if (isVisible) startLoop();
-        else stopLoop();
+        if (entry.isIntersecting) setActiveRow(entry.target.dataset.expRow);
       });
-    },
-    { threshold: 0.05 },
-  );
-  visibilityObserver.observe(section);
+    }, { rootMargin: '-35% 0px -35% 0px', threshold: 0 });
 
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stopLoop();
-    else if (isVisible) startLoop();
-  });
-
-  resizeCanvas();
-  setActiveExperience(0);
+    rows.forEach((row) => focusObserver.observe(row));
+  }
 }
 
-initExperienceShowcase();
+initExperienceLedger();
+
+const experienceCanvas = document.querySelector('[data-experience-webgl]');
+if (experienceCanvas) {
+  const gl = experienceCanvas.getContext('webgl', { alpha: true, antialias: true });
+  if (!gl) {
+    experienceCanvas.classList.add('is-fallback');
+  } else {
+    const compile = (type, source) => {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+        gl.deleteShader(shader);
+        return null;
+      }
+      return shader;
+    };
+    const vertex = compile(gl.VERTEX_SHADER, `
+      attribute vec2 a_position;
+      attribute float a_size;
+      attribute float a_alpha;
+      uniform float u_time;
+      varying float v_alpha;
+      void main() {
+        float drift = sin(u_time * 0.0002 + a_position.y * 4.0) * 0.018;
+        gl_Position = vec4(a_position + vec2(drift, cos(u_time * 0.00016 + a_position.x * 3.0) * 0.012), 0.0, 1.0);
+        gl_PointSize = a_size;
+        v_alpha = a_alpha;
+      }
+    `);
+    const fragment = compile(gl.FRAGMENT_SHADER, `
+      precision mediump float;
+      varying float v_alpha;
+      void main() {
+        float edge = distance(gl_PointCoord, vec2(0.5));
+        gl_FragColor = vec4(0.831, 1.0, 0.306, smoothstep(0.5, 0.08, edge) * v_alpha);
+      }
+    `);
+    const program = vertex && fragment ? gl.createProgram() : null;
+    if (!program) {
+      experienceCanvas.classList.add('is-fallback');
+    } else {
+      gl.attachShader(program, vertex);
+      gl.attachShader(program, fragment);
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        experienceCanvas.classList.add('is-fallback');
+      } else {
+        const count = 72;
+        const positions = new Float32Array(count * 2);
+        const sizes = new Float32Array(count);
+        const alphas = new Float32Array(count);
+        for (let index = 0; index < count; index += 1) {
+          const angle = index * 2.39996;
+          const radius = 0.25 + (index % 9) * 0.06;
+          positions[index * 2] = Math.cos(angle) * radius * 1.6;
+          positions[index * 2 + 1] = Math.sin(angle) * radius;
+          sizes[index] = 2 + (index % 3) * 1.2;
+          alphas[index] = 0.16 + (index % 4) * 0.04;
+        }
+        const attribute = (name, data, size) => {
+          const buffer = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+          gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+          const location = gl.getAttribLocation(program, name);
+          gl.enableVertexAttribArray(location);
+          gl.vertexAttribPointer(location, size, gl.FLOAT, false, 0, 0);
+        };
+        gl.useProgram(program);
+        attribute('a_position', positions, 2);
+        attribute('a_size', sizes, 1);
+        attribute('a_alpha', alphas, 1);
+        const timeLocation = gl.getUniformLocation(program, 'u_time');
+        let resizeQueued = true;
+        const resize = () => {
+          const bounds = experienceCanvas.parentElement.getBoundingClientRect();
+          const ratio = Math.min(window.devicePixelRatio || 1, 2);
+          experienceCanvas.width = Math.max(1, Math.floor(bounds.width * ratio));
+          experienceCanvas.height = Math.max(1, Math.floor(bounds.height * ratio));
+          gl.viewport(0, 0, experienceCanvas.width, experienceCanvas.height);
+          resizeQueued = false;
+        };
+        const draw = (time) => {
+          if (resizeQueued) resize();
+          gl.clearColor(0, 0, 0, 0);
+          gl.clear(gl.COLOR_BUFFER_BIT);
+          gl.uniform1f(timeLocation, time);
+          gl.drawArrays(gl.POINTS, 0, count);
+          if (!reducedMotion) requestAnimationFrame(draw);
+        };
+        window.addEventListener('resize', () => { resizeQueued = true; });
+        resize();
+        draw(0);
+      }
+    }
+  }
+}
