@@ -25,6 +25,7 @@
     </button>
     <nav id="menu" class="menu" aria-label="Primary navigation">
       <a href="#about">About</a>
+      <a href="#experience">Experience</a>
       <a href="#work">Work</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -94,9 +95,144 @@
       </div>
     </section>
 
+    <section class="services section-wrap">
+      <p class="eyebrow reveal">02 / What I do</p>
+      <ol class="service-list">
+        <li class="reveal"><span>01</span>
+          <p>Creative direction</p><i>Positioning, visual worlds, and a clear point of view.</i>
+        </li>
+        <li class="reveal"><span>02</span>
+          <p>Digital design</p><i>Websites and products that people remember using.</i>
+        </li>
+        <li class="reveal"><span>03</span>
+          <p>Creative development</p><i>Thoughtful motion, interaction, and front-end craft.</i>
+        </li>
+      </ol>
+    </section>
+
+    <section id="experience" class="experience section-wrap" aria-labelledby="experience-title">
+      <div class="experience-head reveal">
+        <p id="experience-title" class="eyebrow">03 / Experience</p>
+        <p class="heading-note">Two placements, two different rooms to learn how software becomes useful in the real world.</p>
+      </div>
+
+      <div class="experience-chronometer reveal" role="group" aria-label="2026 internship timeline">
+        <div class="exp-months" aria-hidden="true">
+          <span>Jun</span>
+          <span>Jul</span>
+          <span>Aug</span>
+          <span>Sep</span>
+          <span>Oct</span>
+          <span>Nov</span>
+          <span>Dec</span>
+        </div>
+        <div class="exp-track" data-exp-track>
+          <button
+            type="button"
+            class="exp-span exp-span--software is-active"
+            data-exp-select="0"
+            aria-pressed="true"
+          >
+            <span class="exp-span__label">01 · Black Orange Talent</span>
+            <span class="exp-span__dates">Jun — Oct 2026</span>
+          </button>
+          <button
+            type="button"
+            class="exp-span exp-span--ai"
+            data-exp-select="1"
+            aria-pressed="false"
+          >
+            <span class="exp-span__label">02 · Infosys Springboard</span>
+            <span class="exp-span__dates">Oct — Dec 2026</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="experience-stage reveal">
+        <ol class="experience-entries" aria-label="Internship roles">
+          <li class="exp-entry exp-entry--software is-active" data-exp-entry="0">
+            <div class="exp-entry__top">
+              <span class="exp-entry__num">01</span>
+              <span class="exp-entry__period">Jun 2026 — Oct 2026</span>
+              <span class="exp-entry__track">Software / Training</span>
+            </div>
+            <h2 class="exp-entry__heading">
+              <button type="button" class="exp-entry__trigger" data-exp-select="0" aria-pressed="true">
+                <span class="exp-entry__title">Software Development &amp; Training Intern</span>
+                <span class="exp-entry__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 10h12M11 5l5 5-5 5" />
+                  </svg>
+                </span>
+              </button>
+            </h2>
+            <div class="exp-entry__foot">
+              <p class="exp-entry__company">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <rect x="2" y="2" width="5" height="5" />
+                  <rect x="9" y="2" width="5" height="5" />
+                  <rect x="2" y="9" width="5" height="5" />
+                  <path d="M9 11.5h5M11.5 9v5" />
+                </svg>
+                <span>Black Orange Talent</span>
+              </p>
+              <p class="exp-entry__note">Software development and training placement.</p>
+            </div>
+          </li>
+
+          <li class="exp-entry exp-entry--ai" data-exp-entry="1">
+            <div class="exp-entry__top">
+              <span class="exp-entry__num">02</span>
+              <span class="exp-entry__period">Oct 2026 — Dec 2026</span>
+              <span class="exp-entry__track">Virtual / AI</span>
+            </div>
+            <h2 class="exp-entry__heading">
+              <button type="button" class="exp-entry__trigger" data-exp-select="1" aria-pressed="false">
+                <span class="exp-entry__title">Virtual <em>AI</em> Intern</span>
+                <span class="exp-entry__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 10h12M11 5l5 5-5 5" />
+                  </svg>
+                </span>
+              </button>
+            </h2>
+            <div class="exp-entry__foot">
+              <p class="exp-entry__company">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <circle cx="8" cy="8" r="5.5" />
+                  <circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none" />
+                </svg>
+                <span>Infosys Springboard</span>
+              </p>
+              <p class="exp-entry__note">Virtual AI internship and learning track.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="exp-instrument" data-exp-instrument data-mode="software">
+          <div class="exp-instrument__bar">
+            <span class="exp-instrument__badge" data-exp-badge>Phase 01 · Software Matrix</span>
+            <button type="button" class="exp-instrument__cycle" data-exp-cycle aria-label="Switch active placement preview">
+              <span data-exp-counter>01 / 02</span>
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" />
+              </svg>
+            </button>
+          </div>
+          <div class="exp-instrument__viewport" data-exp-viewport>
+            <canvas class="exp-canvas" data-experience-canvas aria-hidden="true"></canvas>
+          </div>
+          <div class="exp-instrument__foot">
+            <span data-exp-summary>Jun — Oct 2026 · Software / Training</span>
+            <span class="exp-instrument__telemetry" data-exp-telemetry>Move pointer · Click to morph</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="work" class="work section-wrap">
       <div class="section-heading reveal">
-        <p class="eyebrow">02 / Selected work</p>
+        <p class="eyebrow">04 / Selected work</p>
         <p class="heading-note">Projects across AI, machine learning, and web engineering—stacked one folio at a time.
         </p>
       </div>
@@ -216,24 +352,9 @@
       </a>
     </section>
 
-    <section class="services section-wrap">
-      <p class="eyebrow reveal">03 / What I do</p>
-      <ol class="service-list">
-        <li class="reveal"><span>01</span>
-          <p>Creative direction</p><i>Positioning, visual worlds, and a clear point of view.</i>
-        </li>
-        <li class="reveal"><span>02</span>
-          <p>Digital design</p><i>Websites and products that people remember using.</i>
-        </li>
-        <li class="reveal"><span>03</span>
-          <p>Creative development</p><i>Thoughtful motion, interaction, and front-end craft.</i>
-        </li>
-      </ol>
-    </section>
-
     <section id="practice" class="practice section-wrap">
       <div class="section-heading reveal">
-        <p class="eyebrow">04 / Evidence of practice</p>
+        <p class="eyebrow">05 / Evidence of practice</p>
         <p class="heading-note">A long-running coding practice keeps the work sharp: systems thinking, pattern recognition, and a habit of finishing the difficult part.</p>
       </div>
       <div class="practice-archive reveal" aria-labelledby="practice-title">
@@ -275,7 +396,7 @@
 
     <section id="contact" class="contact">
       <div class="contact-inner section-wrap">
-        <p class="eyebrow reveal">05 / Have an idea?</p>
+        <p class="eyebrow reveal">06 / Have an idea?</p>
         <a class="contact-link magnetic" href="mailto:satyamchaturvedibbk@gmail.com"><span class="line"><span
               class="reveal-text">Let's make it</span></span><span class="line italic"><span class="reveal-text">matter.
               ↗</span></span></a>
