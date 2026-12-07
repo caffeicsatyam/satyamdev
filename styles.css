@@ -225,6 +225,10 @@ section[id] { scroll-margin-top:96px; }
   padding-right:max(18px,4vw,env(safe-area-inset-right));
 }
 
+.hero-title { max-width:min(64vw,820px); font-size:clamp(28px,3.7vw,56px); line-height:1.06; letter-spacing:-.025em; }
+.hero-title .line { padding-bottom:.12em; margin-bottom:-.12em; }
+.hero-title__role { margin-top:.14em; font-size:clamp(21px,2.8vw,42px); line-height:1.12; letter-spacing:-.015em; color:rgba(242,240,233,.9); text-wrap:balance; }
+
 .service-list li { gap:16px 32px; }
 .service-list li:last-child { border-bottom:1px solid var(--line); }
 .service-list span, .service-list i { font-size:11px; }
@@ -252,7 +256,8 @@ section[id] { scroll-margin-top:96px; }
 
 @media (max-width:1024px) {
   .hero-media img { object-position:57% 30%; }
-  .hero-title { max-width:min(78vw,680px); font-size:clamp(34px,5.4vw,62px); }
+  .hero-title { max-width:min(82vw,680px); font-size:clamp(26px,4.4vw,48px); }
+  .hero-title__role { font-size:clamp(20px,3.4vw,36px); }
 
   .about { padding-top:clamp(80px,10vw,124px); padding-bottom:clamp(84px,10.5vw,132px); }
   .about-feature { padding:clamp(52px,7.5vw,88px) 0; gap:clamp(28px,5vw,60px); grid-template-columns:minmax(0,1.15fr) minmax(200px,.85fr); }
@@ -371,8 +376,9 @@ section[id] { scroll-margin-top:96px; }
   }
   .hero-eyebrow { font-size:11px; max-width:100%; }
   .hero-bottom { gap:20px; }
-  .hero-title { max-width:100%; font-size:clamp(26px,7.6vw,48px); line-height:.98; }
-  .hero-title .line { padding-bottom:.08em; margin-bottom:-.08em; }
+  .hero-title { max-width:100%; font-size:clamp(24px,6.6vw,42px); line-height:1.08; letter-spacing:-.022em; }
+  .hero-title .line { padding-bottom:.12em; margin-bottom:-.12em; }
+  .hero-title__role { font-size:clamp(19px,5vw,31px); line-height:1.15; }
   .indent { padding-left:clamp(16px,6vw,44px); }
   .hero-foot { align-items:flex-end; gap:16px; }
   .hero-foot>p { min-width:0; font-size:14px; line-height:1.4; max-width:min(240px,58vw); }
@@ -494,7 +500,8 @@ section[id] { scroll-margin-top:96px; }
 }
 
 @media (max-width:390px) {
-  .hero-title { font-size:clamp(25px,7.4vw,30px); }
+  .hero-title { font-size:clamp(22px,6.4vw,26px); }
+  .hero-title__role { font-size:clamp(18px,4.8vw,21px); }
   .circle-link { width:88px; height:88px; padding:11px; }
   .exp-seam__labels { letter-spacing:.02em; }
   .badge-archive { padding:24px 12px 32px; gap:16px 10px; }
@@ -503,7 +510,8 @@ section[id] { scroll-margin-top:96px; }
 @media (max-height:520px) and (orientation:landscape) {
   .hero-inner { padding-top:calc(72px + env(safe-area-inset-top)); padding-bottom:18px; }
   .hero-bottom { gap:12px; }
-  .hero-title { font-size:clamp(26px,4.4vw,40px); max-width:72vw; }
+  .hero-title { font-size:clamp(22px,3.6vw,34px); max-width:74vw; }
+  .hero-title__role { font-size:clamp(18px,2.8vw,26px); }
   .circle-link { width:82px; height:82px; padding:10px; }
 }
 
