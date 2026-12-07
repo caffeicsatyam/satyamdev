@@ -229,6 +229,15 @@ section[id] { scroll-margin-top:96px; }
 .hero-title .line { padding-bottom:.12em; margin-bottom:-.12em; }
 .hero-title__role { margin-top:.14em; font-size:clamp(21px,2.8vw,42px); line-height:1.12; letter-spacing:-.015em; color:rgba(242,240,233,.9); text-wrap:balance; }
 
+.ticker-track { gap:0; animation-duration:30s; }
+.ticker-group { display:flex; align-items:center; gap:22px; padding-right:22px; flex:none; }
+.ticker-item { display:inline-flex; align-items:center; gap:8px; line-height:1.2; color:var(--ink); }
+.ticker-icon { width:16px; height:16px; flex:none; display:block; }
+.ticker-sep { width:10px; height:10px; flex:none; display:block; opacity:.72; }
+@media (hover:hover) {
+  .ticker:hover .ticker-track { animation-play-state:paused; }
+}
+
 .service-list li { gap:16px 32px; }
 .service-list li:last-child { border-bottom:1px solid var(--line); }
 .service-list span, .service-list i { font-size:11px; }
@@ -385,7 +394,9 @@ section[id] { scroll-margin-top:96px; }
   .circle-link { width:92px; height:92px; padding:12px; font-size:11px; }
 
   .ticker { padding:11px 0; }
-  .ticker-track { gap:18px; font-size:11px; }
+  .ticker-group { gap:18px; padding-right:18px; }
+  .ticker-item { gap:7px; font-size:11px; }
+  .ticker-icon { width:15px; height:15px; }
 
   .section-name, .experience-head .section-name { font-size:clamp(20px,6vw,28px); }
   .section-heading { margin-bottom:34px; gap:12px; }
@@ -531,6 +542,10 @@ section[id] { scroll-margin-top:96px; }
 }
 
 @media (prefers-reduced-motion:reduce) {
+  .ticker { white-space:normal; padding:12px max(18px,4vw,env(safe-area-inset-left)); }
+  .ticker-track { width:100%; justify-content:center; flex-wrap:wrap; gap:12px 18px; animation:none; transform:none; }
+  .ticker-group { flex-wrap:wrap; justify-content:center; gap:12px 18px; padding-right:0; }
+  .ticker-group[aria-hidden="true"] { display:none; }
   .project, .practice-card, .practice-streak { transform:none !important; transition:none !important; }
   .exp-row__title, .exp-row__company, .exp-row__glyph { transform:none !important; transition:none !important; }
 }
