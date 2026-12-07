@@ -8,7 +8,7 @@ const revealObserver = new IntersectionObserver((entries) => {
     });
     revealObserver.unobserve(entry.target);
   });
-}, { threshold: 0.15 });
+}, { threshold: 0.04, rootMargin: '0px 0px -3% 0px' });
 
 document.querySelectorAll('.reveal, .hero-title, .contact-link').forEach((element) => {
   if (reducedMotion) {
@@ -17,18 +17,38 @@ document.querySelectorAll('.reveal, .hero-title, .contact-link').forEach((elemen
   } else revealObserver.observe(element);
 });
 
+const siteHeader = document.querySelector('.site-header');
 const menuButton = document.querySelector('.menu-toggle');
 const menu = document.querySelector('.menu');
+const setMenuOpen = (open) => {
+  if (!menu || !menuButton) return;
+  menu.classList.toggle('is-open', open);
+  menuButton.setAttribute('aria-expanded', String(open));
+  const label = menuButton.querySelector('span');
+  if (label) label.textContent = open ? 'Close' : 'Index';
+};
+
 menuButton?.addEventListener('click', () => {
-  const open = menu.classList.toggle('is-open');
-  menuButton.setAttribute('aria-expanded', open);
-  menuButton.querySelector('span').textContent = open ? 'Close' : 'Index';
+  const open = !menu?.classList.contains('is-open');
+  setMenuOpen(open);
 });
-menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-  menu.classList.remove('is-open');
-  menuButton?.setAttribute('aria-expanded', 'false');
-  if (menuButton) menuButton.querySelector('span').textContent = 'Index';
-}));
+menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenuOpen(false)));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && menu?.classList.contains('is-open')) {
+    setMenuOpen(false);
+    menuButton?.focus();
+  }
+});
+document.addEventListener('click', (event) => {
+  if (menu?.classList.contains('is-open') && siteHeader && !siteHeader.contains(event.target)) {
+    setMenuOpen(false);
+  }
+});
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 767 && menu?.classList.contains('is-open')) {
+    setMenuOpen(false);
+  }
+});
 
 if (window.matchMedia('(pointer:fine)').matches && !reducedMotion) {
   const cursor = document.querySelector('.cursor');
@@ -80,12 +100,17 @@ function initExperienceLedger() {
   };
 
   rows.forEach((row) => {
-    row.addEventListener('pointerenter', () => {
+    row.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse') return;
       pointerHovering = true;
       setActiveRow(row.dataset.expRow);
     });
-    row.addEventListener('pointerleave', () => {
+    row.addEventListener('pointerleave', (event) => {
+      if (event.pointerType !== 'mouse') return;
       pointerHovering = false;
+    });
+    row.addEventListener('click', () => {
+      setActiveRow(row.dataset.expRow);
     });
   });
 
@@ -95,7 +120,7 @@ function initExperienceLedger() {
       entries.forEach((entry) => {
         if (entry.isIntersecting) setActiveRow(entry.target.dataset.expRow);
       });
-    }, { rootMargin: '-35% 0px -35% 0px', threshold: 0 });
+    }, { rootMargin: '-25% 0px -25% 0px', threshold: 0 });
 
     rows.forEach((row) => focusObserver.observe(row));
   }
@@ -176,6 +201,8 @@ if (experienceCanvas) {
         attribute('a_alpha', alphas, 1);
         const timeLocation = gl.getUniformLocation(program, 'u_time');
         let resizeQueued = true;
+        let isCanvasVisible = true;
+        let rafId = 0;
         const resize = () => {
           const bounds = experienceCanvas.parentElement.getBoundingClientRect();
           const ratio = Math.min(window.devicePixelRatio || 1, 2);
@@ -185,14 +212,30 @@ if (experienceCanvas) {
           resizeQueued = false;
         };
         const draw = (time) => {
+          rafId = 0;
           if (resizeQueued) resize();
           gl.clearColor(0, 0, 0, 0);
           gl.clear(gl.COLOR_BUFFER_BIT);
           gl.uniform1f(timeLocation, time);
           gl.drawArrays(gl.POINTS, 0, count);
-          if (!reducedMotion) requestAnimationFrame(draw);
+          if (!reducedMotion && isCanvasVisible) {
+            rafId = requestAnimationFrame(draw);
+          }
         };
+        const visibilityObserver = new IntersectionObserver((entries) => {
+          const visible = entries.some((entry) => entry.isIntersecting);
+          isCanvasVisible = visible;
+          if (visible && !reducedMotion && !rafId) {
+            resizeQueued = true;
+            rafId = requestAnimationFrame(draw);
+          } else if (!visible && rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        }, { threshold: 0 });
+        visibilityObserver.observe(experienceCanvas.parentElement);
         window.addEventListener('resize', () => { resizeQueued = true; });
+        window.addEventListener('orientationchange', () => { resizeQueued = true; });
         resize();
         draw(0);
       }

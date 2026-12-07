@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="Selected work and notes by Satyam Chaturvedi, an AI-native software engineer." />
   <title>Satyam Chaturvedi — Software Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,7 +20,7 @@
 
   <header class="site-header">
     <a class="wordmark" href="#top" aria-label="Back to top">SC<span>®</span></a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
       <span>Index</span><i></i>
     </button>
     <nav id="menu" class="menu" aria-label="Primary navigation">
@@ -47,7 +47,7 @@
           </h1>
           <div class="hero-foot reveal">
             <p>Agentic systems, retrieval workflows, and interfaces for people doing difficult work.</p>
-            <a class="circle-link magnetic" href="#about"><span>Scroll<br />to explore</span><b>↓</b></a>
+            <a class="circle-link magnetic" href="#about"><span>Scroll<br />to explore</span><b aria-hidden="true">↓</b></a>
           </div>
         </div>
       </div>
@@ -63,7 +63,7 @@
 
     <section id="about" class="about section-wrap">
       <div class="about-top">
-        <p class="eyebrow reveal">01 / A little context</p>
+        <p class="eyebrow section-name reveal">01 / A little context</p>
         <p class="availability reveal"><span></span> Currently taking on select work</p>
       </div>
       <div class="about-feature">
@@ -96,7 +96,7 @@
     </section>
 
     <section class="services section-wrap">
-      <p class="eyebrow reveal">02 / What I do</p>
+      <p class="eyebrow section-name reveal">02 / What I do</p>
       <ol class="service-list">
         <li class="reveal"><span>01</span>
           <p>Creative direction</p><i>Positioning, visual worlds, and a clear point of view.</i>
@@ -113,7 +113,7 @@
     <section id="experience" class="experience section-wrap" aria-labelledby="experience-title">
       <canvas class="experience-webgl" data-experience-webgl aria-hidden="true"></canvas>
       <div class="experience-head reveal">
-        <p id="experience-title" class="eyebrow">03 / Experience</p>
+        <p id="experience-title" class="eyebrow section-name">03 / Experience</p>
         <p class="heading-note">Two placements, two different rooms to learn how software becomes useful in the real world.</p>
       </div>
 
@@ -125,6 +125,16 @@
         </div>
         <div class="exp-seam__rail" aria-hidden="true">
           <span class="exp-seam__progress"></span>
+        </div>
+      </div>
+
+      <div class="experience-bloom" aria-hidden="true">
+        <div class="experience-bloom__blob"></div>
+        <div class="experience-bloom__card">
+          <svg class="experience-bloom__flower" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M50 50C31 41 20 23 29 16c9-7 20 8 21 28C51 24 65 11 74 18c9 7-2 23-22 32 20-9 39-7 42 4 3 11-16 16-38 5 18 13 25 30 15 36-10 6-21-10-21-31-3 21-16 34-25 27-9-7 1-23 20-34-20 9-37 6-40-5-3-11 16-15 35-2Z" />
+            <circle cx="50" cy="50" r="7" />
+          </svg>
         </div>
       </div>
 
@@ -181,7 +191,7 @@
 
     <section id="work" class="work section-wrap">
       <div class="section-heading reveal">
-        <p class="eyebrow">04 / Selected work</p>
+        <p class="eyebrow section-name">04 / Selected work</p>
         <p class="heading-note">Projects across AI, machine learning, and web engineering—stacked one folio at a time.
         </p>
       </div>
@@ -303,7 +313,7 @@
 
     <section id="practice" class="practice section-wrap">
       <div class="section-heading reveal">
-        <p class="eyebrow">05 / Evidence of practice</p>
+        <p class="eyebrow section-name">05 / Evidence of practice</p>
         <p class="heading-note">A long-running coding practice keeps the work sharp: systems thinking, pattern recognition, and a habit of finishing the difficult part.</p>
       </div>
       <div class="practice-archive reveal" aria-labelledby="practice-title">
@@ -345,7 +355,7 @@
 
     <section id="contact" class="contact">
       <div class="contact-inner section-wrap">
-        <p class="eyebrow reveal">06 / Have an idea?</p>
+        <p class="eyebrow section-name reveal">06 / Have an idea?</p>
         <a class="contact-link magnetic" href="mailto:satyamchaturvedibbk@gmail.com"><span class="line"><span
               class="reveal-text">Let's make it</span></span><span class="line italic"><span class="reveal-text">matter.
               ↗</span></span></a>
