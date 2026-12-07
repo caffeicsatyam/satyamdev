@@ -225,6 +225,12 @@ section[id] { scroll-margin-top:96px; }
   padding-right:max(18px,4vw,env(safe-area-inset-right));
 }
 
+.service-list li { gap:16px 32px; }
+.service-list li:last-child { border-bottom:1px solid var(--line); }
+.service-list span, .service-list i { font-size:11px; }
+.service-list p { line-height:1.02; }
+.service-list i { max-width:30ch; }
+
 @media (hover:none) {
   .menu a:hover:after { right:100%; }
   .circle-link:hover { color:#f2f0e9; background:transparent; border-color:rgba(242,240,233,.72); }
