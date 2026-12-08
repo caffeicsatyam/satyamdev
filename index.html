@@ -11,6 +11,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap"
     rel="stylesheet" />
+  <script>document.documentElement.classList.add('motion-ready');</script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 
@@ -220,7 +221,7 @@
           <figcaption>Personal / International Summit</figcaption>
         </figure>
       </div>
-      <div class="facts reveal">
+      <div class="facts reveal" data-stagger-group="facts" data-stagger-step="85" data-stagger-max="220">
         <div>
           <p class="eyebrow">Based in</p>
           <p>Delhi / NCR</p>
@@ -238,7 +239,7 @@
 
     <section class="services section-wrap">
       <p class="eyebrow section-name reveal">02 / What I do</p>
-      <ol class="service-list">
+      <ol class="service-list" data-stagger-group="services" data-stagger-step="55" data-stagger-max="240">
         <li class="reveal"><span>01</span>
           <p>AI/ML</p><i>Predictive models, feature engineering, and evaluation pipelines.</i>
         </li>
@@ -344,7 +345,7 @@
       </div>
 
       <div class="project-list">
-        <article class="project project--cfobuddy js-project" data-label="View repo">
+        <article class="project project--cfobuddy js-project reveal" data-label="View repo">
           <div class="project-meta">
             <span>01 · Agentic AI</span>
             <span>LangGraph · Multi-Agent</span>
@@ -376,7 +377,7 @@
           </div>
         </article>
 
-        <article class="project project--assessq js-project" data-label="View repo">
+        <article class="project project--assessq js-project reveal" data-label="View repo">
           <div class="project-meta">
             <span>02 · RAG &amp; Retrieval</span>
             <span>BM25 · ChromaDB · Reranking</span>
@@ -408,7 +409,7 @@
           </div>
         </article>
 
-        <article class="project project--radiology js-project" data-label="View repo">
+        <article class="project project--radiology js-project reveal" data-label="View repo">
           <div class="project-meta">
             <span>03 · LLM Fine-Tuning</span>
             <span>QLoRA · Clinical NLP</span>
@@ -443,7 +444,7 @@
     </section>
 
     <section id="form" class="form-showcase section-wrap" aria-label="Form case study">
-      <a class="form-project js-project" href="#contact" data-label="View case study">
+      <a class="form-project js-project reveal" href="#contact" data-label="View case study">
         <div class="form-project__meta"><span>03</span><span>Wellness app · 2024</span></div>
         <div class="form-project__art art-form">
           <div class="form-card form-card--back"></div>
@@ -468,7 +469,7 @@
           <p id="practice-title">Practice / archive</p>
           <p>06 / 06</p>
         </div>
-        <div class="badge-archive" aria-label="LeetCode milestone badges">
+        <div class="badge-archive" aria-label="LeetCode milestone badges" data-stagger-group="badges" data-stagger-step="75" data-stagger-max="240" data-pointer-surface>
           <figure class="practice-card practice-card--200">
             <div class="practice-card__image"><img src="assets/photos/LeetcodeBadges/200days.png" alt="LeetCode 200 Days milestone badge" /></div>
             <figcaption><strong>200 Days</strong><span>01 / 04</span></figcaption>
@@ -486,7 +487,7 @@
             <figcaption><strong>2026</strong><span>04 / 04</span></figcaption>
           </figure>
         </div>
-        <div class="practice-log">
+        <div class="practice-log" data-stagger-group="streaks" data-stagger-step="95" data-stagger-max="200" data-pointer-surface>
           <figure class="practice-streak practice-streak--leetcode">
             <img src="assets/photos/StreakPhotos/leetcodesteak.png" alt="LeetCode contribution chart showing 677 submissions in the past year and 354 active days" />
             <figcaption><strong>LeetCode</strong><span>677 submissions / 354 active days</span></figcaption>
@@ -496,7 +497,7 @@
             <figcaption><strong>CodeChef</strong><span>Daily practice / streak record</span></figcaption>
           </figure>
         </div>
-        <p class="practice-archive__note">The work is the habit. The badges are just the visible edge of it.</p>
+        <p class="practice-archive__note"><span class="line"><span class="reveal-text">The work is the habit. The badges are just the visible edge of it.</span></span></p>
       </div>
     </section>
 
@@ -505,7 +506,7 @@
         <p class="eyebrow section-name reveal">06 / Have an idea?</p>
         <a class="contact-link magnetic" href="mailto:satyamchaturvedibbk@gmail.com"><span class="line"><span
               class="reveal-text">Let's make it</span></span><span class="line italic"><span class="reveal-text">matter.
-              ↗</span></span></a>
+              <span class="contact-arrow" aria-hidden="true">↗</span></span></span></a>
         <div class="contact-foot reveal">
           <a href="mailto:satyamchaturvedibbk@gmail.com">satyamchaturvedibbk@gmail.com</a>
           <div>

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-08T15:47:51.820Z",
+        "reason": "Design.md specifies warm paper #ECE9E1 base palette"
+      }
+    ]
+  }
+}
