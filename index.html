@@ -204,33 +204,55 @@
     </section>
 
     <section id="about" class="about section-wrap">
+      <canvas class="about-canvas" data-about-canvas aria-hidden="true"></canvas>
       <div class="about-top">
-        <p class="eyebrow section-name reveal">01 / A little context</p>
+        <p class="eyebrow section-name reveal"><span class="line"><span class="reveal-text">01 / A little context</span></span></p>
         <p class="availability reveal"><span></span> Currently Available </p>
+      </div>
+      <div class="about-diagram reveal" data-about-diagram aria-hidden="true">
+        <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g class="about-diagram__orbit">
+            <circle cx="90" cy="90" r="78" stroke="rgba(242,240,233,0.2)" stroke-width="1" stroke-dasharray="2 6" />
+            <line x1="90" y1="6" x2="90" y2="16" stroke="rgba(242,240,233,0.34)" stroke-width="1" />
+            <line x1="90" y1="164" x2="90" y2="174" stroke="rgba(242,240,233,0.34)" stroke-width="1" />
+            <line x1="6" y1="90" x2="16" y2="90" stroke="rgba(242,240,233,0.34)" stroke-width="1" />
+            <line x1="164" y1="90" x2="174" y2="90" stroke="rgba(242,240,233,0.34)" stroke-width="1" />
+          </g>
+          <circle class="about-diagram__ring about-diagram__ring--data" cx="73" cy="74" r="36" pathLength="100" />
+          <circle class="about-diagram__ring about-diagram__ring--interaction" cx="107" cy="74" r="36" pathLength="100" />
+          <circle class="about-diagram__ring about-diagram__ring--internet" cx="90" cy="103" r="36" pathLength="100" />
+          <g class="about-diagram__satellites">
+            <circle class="about-diagram__sat about-diagram__sat--data" cx="47.5" cy="48.5" r="2.6" />
+            <circle class="about-diagram__sat about-diagram__sat--interaction" cx="132.5" cy="48.5" r="2.6" />
+            <circle class="about-diagram__sat about-diagram__sat--internet" cx="90" cy="139" r="2.6" />
+          </g>
+          <path class="about-diagram__reticle" d="M90 73 L101 84 L90 95 L79 84 Z" />
+          <circle class="about-diagram__core" cx="90" cy="84" r="3.2" />
+        </svg>
       </div>
       <div class="about-feature">
         <div class="about-copy reveal">
-          <p>I’m <em>Satyam Chaturvedi</em>, an AI-native software engineer focused on the meeting point of data,
-            interaction, and the internet.</p>
+          <p>I’m <em class="about-em">Satyam Chaturvedi</em>, an  software developerg focused on the meeting point of <span class="context-token" data-context-node="data">data</span>,
+            <span class="context-token" data-context-node="interaction">interaction</span>, and <span class="context-token" data-context-node="internet">the internet</span>.</p>
           <p class="muted">I build agentic systems, retrieval workflows, and small interfaces that make complex work
             feel clear—then I stay with the tiny moments that make them feel alive.</p>
         </div>
-        <figure class="portrait-panel reveal">
+        <figure class="portrait-panel reveal" data-about-anchor="portrait">
           <img src="assets/photos/satyam.jpg"
-            alt="Satyam Chaturvedi at an international summit, surrounded by national flags" />
+            alt="Satyam Chaturvedi at an international summit, surrounded by national flags" decoding="async" />
           <figcaption>Personal / International Summit</figcaption>
         </figure>
       </div>
-      <div class="facts reveal" data-stagger-group="facts" data-stagger-step="85" data-stagger-max="220">
-        <div>
+      <div class="facts reveal" data-stagger-group="facts" data-stagger-step="65" data-stagger-max="160">
+        <div data-about-anchor="location">
           <p class="eyebrow">Based in</p>
           <p>Delhi / NCR</p>
         </div>
-        <div>
+        <div data-about-anchor="practice">
           <p class="eyebrow">Practice since</p>
           <p>2027</p>
         </div>
-        <div>
+        <div data-about-anchor="domains">
           <p class="eyebrow">Working across</p>
           <p>AI / ML / Web </p>
         </div>
@@ -239,20 +261,20 @@
 
     <section class="services section-wrap">
       <p class="eyebrow section-name reveal">02 / What I do</p>
-      <ol class="service-list" data-stagger-group="services" data-stagger-step="55" data-stagger-max="240">
-        <li class="reveal"><span>01</span>
+      <ol class="service-list reveal" data-stagger-group="services" data-stagger-step="45" data-stagger-max="180">
+        <li><span>01</span>
           <p>AI/ML</p><i>Predictive models, feature engineering, and evaluation pipelines.</i>
         </li>
-        <li class="reveal"><span>02</span>
+        <li><span>02</span>
           <p>Agentic AI</p><i>Multi-agent orchestration, tool calling, and autonomous workflows.</i>
         </li>
-        <li class="reveal"><span>03</span>
+        <li><span>03</span>
           <p>Generative AI and LLMs</p><i>Hybrid RAG retrieval, cross-encoder reranking, and QLoRA fine-tuning.</i>
         </li>
-        <li class="reveal"><span>04</span>
+        <li><span>04</span>
           <p>Full-Stack Development</p><i>FastAPI backends, Next.js interfaces, and production web engineering.</i>
         </li>
-        <li class="reveal"><span>05</span>
+        <li><span>05</span>
           <p>Miscellaneous</p><i>Data structures, algorithms, WebGL motion, and developer tooling.</i>
         </li>
       </ol>
@@ -469,7 +491,7 @@
           <p id="practice-title">Practice / archive</p>
           <p>06 / 06</p>
         </div>
-        <div class="badge-archive" aria-label="LeetCode milestone badges" data-stagger-group="badges" data-stagger-step="75" data-stagger-max="240" data-pointer-surface>
+        <div class="badge-archive" aria-label="LeetCode milestone badges" data-stagger-group="badges" data-stagger-step="45" data-stagger-max="140" data-pointer-surface>
           <figure class="practice-card practice-card--200">
             <div class="practice-card__image"><img src="assets/photos/LeetcodeBadges/200days.png" alt="LeetCode 200 Days milestone badge" /></div>
             <figcaption><strong>200 Days</strong><span>01 / 04</span></figcaption>
@@ -487,7 +509,7 @@
             <figcaption><strong>2026</strong><span>04 / 04</span></figcaption>
           </figure>
         </div>
-        <div class="practice-log" data-stagger-group="streaks" data-stagger-step="95" data-stagger-max="200" data-pointer-surface>
+        <div class="practice-log" data-stagger-group="streaks" data-stagger-step="60" data-stagger-max="100" data-pointer-surface>
           <figure class="practice-streak practice-streak--leetcode">
             <img src="assets/photos/StreakPhotos/leetcodesteak.png" alt="LeetCode contribution chart showing 677 submissions in the past year and 354 active days" />
             <figcaption><strong>LeetCode</strong><span>677 submissions / 354 active days</span></figcaption>
