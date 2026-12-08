@@ -203,58 +203,30 @@
       </div>
     </section>
 
-    <section id="about" class="about section-wrap">
-      <canvas class="about-canvas" data-about-canvas aria-hidden="true"></canvas>
+    <section id="about" class="about section-wrap" aria-labelledby="about-title">
       <div class="about-top">
-        <p class="eyebrow section-name reveal"><span class="line"><span class="reveal-text">01 / A little context</span></span></p>
-        <p class="availability reveal"><span></span> Currently Available </p>
+        <p class="eyebrow section-name reveal">01 / About</p>
+        <p class="availability reveal"><span aria-hidden="true"></span> Currently available</p>
       </div>
-      <div class="about-diagram reveal" data-about-diagram aria-hidden="true">
-        <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g class="about-diagram__orbit">
-            <circle cx="90" cy="90" r="78" stroke="rgba(242,240,233,0.2)" stroke-width="1" stroke-dasharray="2 6" />
-            <line x1="90" y1="6" x2="90" y2="16" stroke="rgba(242,240,233,0.34)" stroke-width="1" />
-            <line x1="90" y1="164" x2="90" y2="174" stroke="rgba(242,240,233,0.34)" stroke-width="1" />
-            <line x1="6" y1="90" x2="16" y2="90" stroke="rgba(242,240,233,0.34)" stroke-width="1" />
-            <line x1="164" y1="90" x2="174" y2="90" stroke="rgba(242,240,233,0.34)" stroke-width="1" />
-          </g>
-          <circle class="about-diagram__ring about-diagram__ring--data" cx="73" cy="74" r="36" pathLength="100" />
-          <circle class="about-diagram__ring about-diagram__ring--interaction" cx="107" cy="74" r="36" pathLength="100" />
-          <circle class="about-diagram__ring about-diagram__ring--internet" cx="90" cy="103" r="36" pathLength="100" />
-          <g class="about-diagram__satellites">
-            <circle class="about-diagram__sat about-diagram__sat--data" cx="47.5" cy="48.5" r="2.6" />
-            <circle class="about-diagram__sat about-diagram__sat--interaction" cx="132.5" cy="48.5" r="2.6" />
-            <circle class="about-diagram__sat about-diagram__sat--internet" cx="90" cy="139" r="2.6" />
-          </g>
-          <path class="about-diagram__reticle" d="M90 73 L101 84 L90 95 L79 84 Z" />
-          <circle class="about-diagram__core" cx="90" cy="84" r="3.2" />
-        </svg>
-      </div>
-      <div class="about-feature">
+      <figure class="about-story">
+        <img src="assets/photos/classroom-workshop.jpg"
+          alt="Satyam Chaturvedi guiding students as they work on an electronics project in a classroom"
+          loading="lazy" decoding="async" />
+      </figure>
+      <div class="about-details">
         <div class="about-copy reveal">
-          <p>I’m <em class="about-em">Satyam Chaturvedi</em>, an  software developerg focused on the meeting point of <span class="context-token" data-context-node="data">data</span>,
-            <span class="context-token" data-context-node="interaction">interaction</span>, and <span class="context-token" data-context-node="internet">the internet</span>.</p>
-          <p class="muted">I build agentic systems, retrieval workflows, and small interfaces that make complex work
-            feel clear—then I stay with the tiny moments that make them feel alive.</p>
+          <h2 id="about-title">I’m Satyam Chaturvedi, a software developer working across AI and the web.</h2>
+          <p class="muted">I turn complex ideas into useful software, from agentic workflows to the interfaces around them.</p>
         </div>
-        <figure class="portrait-panel reveal" data-about-anchor="portrait">
-          <img src="assets/photos/satyam.jpg"
-            alt="Satyam Chaturvedi at an international summit, surrounded by national flags" decoding="async" />
-          <figcaption>Personal / International Summit</figcaption>
-        </figure>
-      </div>
-      <div class="facts reveal" data-stagger-group="facts" data-stagger-step="65" data-stagger-max="160">
-        <div data-about-anchor="location">
-          <p class="eyebrow">Based in</p>
-          <p>Delhi / NCR</p>
-        </div>
-        <div data-about-anchor="practice">
-          <p class="eyebrow">Practice since</p>
-          <p>2027</p>
-        </div>
-        <div data-about-anchor="domains">
-          <p class="eyebrow">Working across</p>
-          <p>AI / ML / Web </p>
+        <div class="about-facts reveal">
+          <div>
+            <p class="eyebrow">Based in</p>
+            <p>Delhi / NCR</p>
+          </div>
+          <div>
+            <p class="eyebrow">Focus</p>
+            <p>AI / ML / Web</p>
+          </div>
         </div>
       </div>
     </section>
