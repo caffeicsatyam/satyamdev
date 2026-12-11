@@ -986,7 +986,7 @@ html.is-tab-hidden .exp-seam__rail:after,
   .circle-link, .project-cta, .practice-card, .practice-card figcaption span, .practice-streak, .service-list li span, .contact-foot a:after, .exp-row { transition:color .15s ease,background-color .15s ease,border-color .15s ease,opacity .15s ease !important; }
 }
 
-/* About: a full-bleed classroom photograph with quiet, readable overlay copy. */
+
 .about {
   position:relative;
   isolation:isolate;
